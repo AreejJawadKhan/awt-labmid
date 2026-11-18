@@ -1,0 +1,166 @@
+/* Scoped under .bd (the Stage's className); kit styles live in @layer stageshow. */
+.bd .ss-stage {
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--ss-well);
+}
+
+/* Corner bleed: inset top, off the right and bottom. The left column is
+   reserved so the loan card straddles the window's sidebar edge. */
+.bd .bd-win {
+  position: absolute;
+  top: 36px;
+  left: 124px;
+  width: 600px;
+  height: 420px;
+  box-shadow: var(--ss-shadow-hero);
+}
+.bd .ss-stage[data-layout='compact'] .bd-win {
+  top: 24px;
+  left: 16px;
+  width: 400px;
+}
+
+.bd .bd-side {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+}
+.bd .bd-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--ss-text);
+}
+.bd .bd-nav--on {
+  background: var(--ss-surface);
+  color: var(--ss-accent);
+  font-weight: 600;
+  box-shadow: 0 0 0 1px var(--ss-line-faint);
+}
+
+.bd .bd-body {
+  padding: 4px 16px 0;
+  background: var(--ss-surface);
+  min-height: 100%;
+}
+.bd .bd-heading {
+  padding: 12px 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ss-text-strong);
+}
+
+.bd .bd-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px 92px;
+  align-items: center;
+  gap: 12px;
+  height: 58px;
+  /* Rows end a gutter inside the stage's right edge, so the window bleeds
+     only filler and the Request button stays whole */
+  max-width: 346px;
+  border-bottom: 1px solid var(--ss-line-faint);
+}
+.bd .ss-stage[data-layout='compact'] .bd-row {
+  grid-template-columns: minmax(0, 1fr) 52px 92px;
+  gap: 8px;
+  max-width: 310px;
+}
+.bd .bd-row > :last-child {
+  justify-self: end;
+}
+
+.bd .bd-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.bd .bd-name {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ss-text-strong);
+}
+.bd .bd-cat {
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--ss-text);
+}
+
+.bd .bd-count {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 3px;
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ss-text-strong);
+}
+.bd .bd-of {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ss-text);
+}
+
+/* The satellite: the loan as the student sees it, straddling the sidebar edge */
+.bd .bd-loan {
+  position: absolute;
+  left: 24px;
+  top: 236px;
+  width: 200px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--ss-surface);
+  box-shadow: var(--ss-shadow-satellite);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  opacity: 0;
+  translate: 0 12px;
+  transition: opacity 0.28s ease, translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.bd .bd-loan[data-show] {
+  opacity: 1;
+  translate: 0 0;
+}
+.bd .ss-stage[data-layout='compact'] .bd-loan {
+  left: auto;
+  right: 16px;
+  top: 318px;
+}
+
+.bd .bd-loan-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.bd .bd-loan-id {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ss-text-strong);
+}
+.bd .bd-loan-what {
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--ss-text);
+}
+.bd .bd-loan-foot {
+  display: flex;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bd .bd-loan {
+    transition: none;
+  }
+}
