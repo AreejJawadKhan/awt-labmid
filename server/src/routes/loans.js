@@ -69,3 +69,5 @@ router.delete('/:id', validate({ params: idParams }), async (req, res, next) => 
 });
 
 module.exports = router;
+// Shared with /api/v1 so both versions validate a loan the same way
+module.exports.createSchema = createSchema;
