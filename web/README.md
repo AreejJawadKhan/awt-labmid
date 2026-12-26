@@ -32,8 +32,10 @@ grep "exam-<regno>" evidence/server.log > evidence/logs.txt
 ## Deploy (two Vercel projects from this repository, plus a Postgres database)
 1. Create a free Postgres database (for example Neon, from the Vercel Storage tab) and copy its connection string.
 2. Create the tables once, from your computer:
-   `cd server`, then run `DATABASE_URL="<connection string>" npm run db:init` and `DATABASE_URL="<connection string>" npm run seed`.
-3. API project: import the repo, **Root Directory** `server`, variables `DATABASE_URL` and `JWT_SECRET`. Check `https://<api>.vercel.app/health`.
+   `cd server`, then use the direct (not pooled) connection string to run `DATABASE_URL="<connection string>" npm run db:init` and `DATABASE_URL="<connection string>" npm run seed`.
+   Then remove the other seeded accounts, whose passwords are public, in the database's SQL editor:
+   `DELETE FROM users WHERE email NOT IN ('student1@cui.edu.pk','staff1@cui.edu.pk');`
+3. API project (use the **pooled** connection string here): import the repo, **Root Directory** `server`, variables `DATABASE_URL` and `JWT_SECRET`. Check `https://<api>.vercel.app/health`.
 4. Web project: import the repo again, **Root Directory** `web`, variables `API_BASE_URL=https://<api>.vercel.app` and `NEXTAUTH_SECRET`.
 5. Check `https://<web>.vercel.app/api/health` returns 200. Redeploy the web project after changing a variable.
 

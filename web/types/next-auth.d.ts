@@ -6,5 +6,5 @@ declare module 'next-auth' {
   interface Session { user: { role: Role } & DefaultSession['user'] }
 }
 declare module 'next-auth/jwt' {
-  interface JWT { role: Role; accessToken: string }
+  interface JWT { role: Role; accessToken: string; apiExpires?: number }
 }
