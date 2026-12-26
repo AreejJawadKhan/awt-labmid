@@ -1,5 +1,10 @@
 require('dotenv').config();
 
+// The development fallback is public, so a deployment without its own secret must not start
+if (process.env.NODE_ENV === 'production' && (!process.env.JWT_SECRET || process.env.JWT_SECRET === 'dev-secret-change-me')) {
+  throw new Error('JWT_SECRET must be set in production');
+}
+
 module.exports = {
   port: Number(process.env.PORT || 4000),
   databaseUrl: process.env.DATABASE_URL || 'postgres://postgres:postgres@localhost:5432/cui_booking',

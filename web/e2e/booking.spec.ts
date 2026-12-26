@@ -20,10 +20,21 @@ test('student1 logs in, books equipment and sees it in the list', async ({ page 
   const saved = page.waitForResponse((r) => r.url().endsWith('/api/bookings') && r.request().method() === 'POST');
   await submit.click();
   expect((await saved).status()).toBe(201);
+  await expect(page.getByText('Loan requested')).toBeVisible();
+  await expect(page.getByLabel('Equipment')).toHaveValue(''); // form cleared
 
   await page.reload(); // prove it is stored, not only optimistic
   await expect(rows).toHaveCount(before + 1);
   await expect(rows.first()).toContainText(due);
+});
+
+test('the chosen item survives the login redirect', async ({ page }) => {
+  await page.goto('/dashboard?resource=1');
+  await page.getByLabel('Username').fill('student1');
+  await page.getByLabel('Password').fill('pass1234');
+  await page.getByRole('button', { name: 'Log in' }).click();
+  await expect(page).toHaveURL(/\/dashboard\?resource=1$/);
+  await expect(page.getByLabel('Equipment')).toHaveValue('1');
 });
 
 async function firstAvailable(page: import('@playwright/test').Page) {

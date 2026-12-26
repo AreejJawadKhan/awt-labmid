@@ -4,6 +4,7 @@ import { getToken } from 'next-auth/jwt';
 import CredentialsProvider from 'next-auth/providers/credentials';
 import { cookies, headers } from 'next/headers';
 import { apiFetch } from './api';
+import { apiTokenExpired } from './expiry';
 import { CORRELATION_HEADER, requestLogger } from './logger';
 import type { Role } from './types';
 
@@ -35,7 +36,11 @@ export const authOptions: NextAuthOptions = {
       if (user) {
         token.role = user.role;
         token.accessToken = user.accessToken;
+        // Read from the API token itself, so both sessions end together
+        token.apiExpires = JSON.parse(Buffer.from(user.accessToken.split('.')[1], 'base64url').toString()).exp;
       }
+      // NextAuth renews its own cookie while in use. Throwing here ends the session instead.
+      if (apiTokenExpired(token)) throw new Error('API access token expired');
       return token;
     },
     // The session carries the role. The API access token stays in the encrypted cookie only.
@@ -56,5 +61,5 @@ export async function getApiToken() {
     cookies: Object.fromEntries(jar.getAll().map((c) => [c.name, c.value])),
   };
   const token = await getToken({ req: req as never });
-  return token?.accessToken;
+  return token && !apiTokenExpired(token) ? token.accessToken : undefined;
 }

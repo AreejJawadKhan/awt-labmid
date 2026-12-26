@@ -1,12 +1,15 @@
 'use client';
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useState } from 'react';
 import BookingForm from './BookingForm';
 import type { Booking, NewBooking, Page, Resource } from '@/lib/types';
 
 async function getJson<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, init);
   const body = await res.json().catch(() => null);
+  // Session ended: send the user to log in again
+  if (res.status === 401) window.location.assign('/login?callbackUrl=/dashboard');
   if (!res.ok) throw new Error(body?.error?.message ?? `Request failed (${res.status})`);
   return body as T;
 }
@@ -15,6 +18,7 @@ const BOOKINGS = ['bookings', 'mine'] as const;
 
 export default function Dashboard({ initialResourceId }: { initialResourceId?: string }) {
   const queryClient = useQueryClient();
+  const [saved, setSaved] = useState(0); // changing the form's key clears it after a success
   const bookings = useQuery({ queryKey: BOOKINGS, queryFn: () => getJson<{ data: Booking[] }>('/api/bookings/mine') });
   const resources = useQuery({ queryKey: ['resources'], queryFn: () => getJson<Page<Resource>>('/api/resources') });
 
@@ -40,6 +44,7 @@ export default function Dashboard({ initialResourceId }: { initialResourceId?: s
       queryClient.setQueryData<{ data: Booking[] }>(BOOKINGS, { data: [optimistic, ...(previous?.data ?? [])] });
       return { previous };
     },
+    onSuccess: () => setSaved((n) => n + 1),
     // Roll back if the API refuses
     onError: (_error, _input, context) => {
       if (context?.previous) queryClient.setQueryData(BOOKINGS, context.previous);
@@ -78,12 +83,18 @@ export default function Dashboard({ initialResourceId }: { initialResourceId?: s
       </section>
       <div>
         {resources.isError && <p role="alert" className="mb-2 text-red-800">{resources.error.message}</p>}
+        {create.isSuccess && (
+          <p role="status" className="mb-3 rounded-md border border-emerald-300 bg-emerald-50 p-3 text-sm font-medium text-emerald-800">
+            Loan requested
+          </p>
+        )}
         <BookingForm
+          key={saved}
           resources={resources.data?.data ?? []}
           onSubmit={(input) => create.mutate(input)}
           pending={create.isPending || bookings.isPending}
           apiError={create.error?.message}
-          initialResourceId={initialResourceId}
+          initialResourceId={saved === 0 ? initialResourceId : undefined}
         />
       </div>
     </div>

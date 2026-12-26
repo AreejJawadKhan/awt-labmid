@@ -1,5 +1,6 @@
 import { getToken } from 'next-auth/jwt';
 import { NextResponse, type NextRequest } from 'next/server';
+import { apiTokenExpired } from './lib/expiry';
 import { CORRELATION_HEADER, requestLogger } from './lib/logger';
 
 export async function middleware(req: NextRequest) {
@@ -19,9 +20,9 @@ export async function middleware(req: NextRequest) {
   const isDashboard = pathname === '/dashboard' || pathname.startsWith('/dashboard/');
   if (isStaffPage || isDashboard) {
     const token = await getToken({ req });
-    if (!token) {
+    if (!token || apiTokenExpired(token)) {
       const login = new URL('/login', req.url);
-      login.searchParams.set('callbackUrl', pathname);
+      login.searchParams.set('callbackUrl', pathname + req.nextUrl.search);
       log.warn({ path: pathname }, 'not logged in, redirecting to login');
       return respond(NextResponse.redirect(login));
     }
