@@ -8,6 +8,9 @@ const USERS = [
   { name: 'Staff User', email: 'staff@cui.edu.pk', password: 'staff123', role: 'staff' },
   { name: 'Student A', email: 'studentA@cui.edu.pk', password: 'student123', role: 'student' },
   { name: 'Student B', email: 'studentB@cui.edu.pk', password: 'student123', role: 'student' },
+  // Lab final accounts: /api/v1/auth/login accepts the part before "@" as the username
+  { name: 'Student One', email: 'student1@cui.edu.pk', password: 'pass1234', role: 'student' },
+  { name: 'Staff One', email: 'staff1@cui.edu.pk', password: 'pass1234', role: 'staff' },
 ];
 
 const EQUIPMENT = [
@@ -16,6 +19,12 @@ const EQUIPMENT = [
   { name: 'Raspberry Pi 4', description: '4GB model with case and SD card', category: 'Computing', qty: 5 },
   { name: 'Digital Multimeter', description: 'Auto-ranging multimeter', category: 'Measurement', qty: 8 },
   { name: 'VR Headset', description: 'Meta Quest 3 for the HCI lab', category: 'Computing', qty: 2 },
+  { name: 'Logic Analyzer', description: '8-channel USB logic analyzer', category: 'Electronics', qty: 4 },
+  { name: 'Soldering Station', description: 'Temperature controlled soldering iron', category: 'Electronics', qty: 6 },
+  { name: 'DSLR Camera', description: 'Camera with 18-55mm lens', category: 'Media', qty: 2 },
+  { name: '3D Printer', description: 'FDM printer, PLA filament', category: 'Fabrication', qty: 1 },
+  { name: 'Network Switch', description: '24-port managed switch', category: 'Networking', qty: 3 },
+  { name: 'Bench Power Supply', description: '0-30V adjustable DC supply', category: 'Electronics', qty: 5 },
 ];
 
 (async () => {
