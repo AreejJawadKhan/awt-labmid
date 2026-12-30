@@ -7,7 +7,7 @@
 | 409 rule | **Not enough units left** (`INSUFFICIENT_UNITS`) |
 | Live events | `availability:changed` (everyone), `loan:changed` (owner + staff) |
 
-Stack: Node/Express, PostgreSQL, Redis (ioredis), Socket.IO, JWT, bcrypt, zod — React + Vite client.
+Stack: Node/Express, PostgreSQL, Redis (ioredis), Socket.IO, JWT, bcrypt, zod. Frontend: Next.js (`web/`).
 
 **Live site:** https://awt-web-gamma.vercel.app · **Health:** https://awt-web-gamma.vercel.app/api/health · **API:** https://awt-api-zeta.vercel.app/health
 
@@ -30,14 +30,15 @@ npm run seed
 npm run dev               # http://localhost:4000
 ```
 
-Client:
+Frontend (second terminal):
 ```bash
-cd client
+cd web
+cp .env.example .env.local   # set NEXTAUTH_SECRET
 npm install
-npm run dev               # http://localhost:5173
+npm run dev                  # http://localhost:3000
 ```
 
-Full stack in Docker: `docker compose up --build` (then `docker compose exec api npm run seed`).
+API, Postgres and Redis in Docker: `docker compose up --build` (then `docker compose exec api npm run seed`).
 
 ### Seeded accounts
 | Role | Email | Password |
@@ -94,5 +95,3 @@ curl -i -X POST localhost:4000/equipment -H "Authorization: Bearer $TOKEN" -H "C
 curl -i localhost:4000/equipment                                                     # 401
 curl -si localhost:4000/equipment -H "Authorization: Bearer $TOKEN" | grep X-Cache   # MISS then HIT
 ```
-
-Privacy demo in the browser: open two windows (one normal, one incognito), log in as Student A and Student B. A requests a loan → both see the count drop; only A's "My loans" updates. Staff dashboard updates for every loan.
