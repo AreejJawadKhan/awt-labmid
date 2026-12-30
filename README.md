@@ -9,6 +9,8 @@
 
 Stack: Node/Express, PostgreSQL, Redis (ioredis), Socket.IO, JWT, bcrypt, zod — React + Vite client.
 
+**Live site:** https://awt-web-gamma.vercel.app · **Health:** https://awt-web-gamma.vercel.app/api/health · **API:** https://awt-api-zeta.vercel.app/health
+
 **Lab final (Next.js frontend):** see [`web/README.md`](web/README.md) and [`web/DECISIONS.md`](web/DECISIONS.md).
 
 ## Run it
