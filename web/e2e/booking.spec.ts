@@ -25,7 +25,7 @@ test('student1 logs in, books equipment and sees it in the list', async ({ page 
 
   await page.reload(); // prove it is stored, not only optimistic
   await expect(rows).toHaveCount(before + 1);
-  await expect(rows.first()).toContainText(due);
+  await expect(rows.first().locator('time')).toHaveAttribute('datetime', due);
 });
 
 test('the chosen item survives the login redirect', async ({ page }) => {

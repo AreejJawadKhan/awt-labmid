@@ -17,7 +17,7 @@ Test users: `student1 / pass1234`, `staff1 / pass1234`.
 
 ## Tests
 ```bash
-npm test                             # 2 component tests
+npm test                             # 3 component tests
 npm run build && npm run test:e2e    # Playwright; API must be running
 ```
 First time: `npx playwright install chromium` (or `PW_CHANNEL=chrome` to use an installed Chrome).
