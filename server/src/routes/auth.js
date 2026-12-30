@@ -28,7 +28,13 @@ function signToken(user) {
 const publicUser = ({ id, name, email, role }) => ({ id, name, email, role });
 
 // Public registration always creates a student. Staff/admin are promoted by an admin.
-router.post('/register', validate({ body: registerSchema }), async (req, res, next) => {
+// Open sign-up is off on deployments unless ALLOW_REGISTRATION=true
+const registrationOpen = (_req, _res, next) =>
+  process.env.NODE_ENV !== 'production' || process.env.ALLOW_REGISTRATION === 'true'
+    ? next()
+    : next(new HttpError(403, 'REGISTRATION_CLOSED', 'Registration is closed'));
+
+router.post('/register', registrationOpen, validate({ body: registerSchema }), async (req, res, next) => {
   try {
     const { name, email, password } = req.valid.body;
     const hash = await bcrypt.hash(password, 10);

@@ -32,14 +32,19 @@ export default function LoginForm() {
   }
 
   return (
-    <form method="post" onSubmit={submit} className="card mx-auto max-w-sm space-y-3">
-      <h1 className="text-xl font-bold">Log in</h1>
+    <form method="post" onSubmit={submit} className="card mx-auto w-full max-w-md space-y-4 !p-8">
+      <div className="text-center">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/icon.svg" alt="" width={48} height={48} className="mx-auto" />
+        <h1 className="mt-3 text-2xl font-bold">Welcome back</h1>
+        <p className="text-sm text-slate-500">Log in with your campus account</p>
+      </div>
       <div>
-        <label htmlFor="username" className="text-sm">Username</label>
+        <label htmlFor="username" className="label">Username</label>
         <input id="username" name="username" required autoComplete="username" className="input" />
       </div>
       <div>
-        <label htmlFor="password" className="text-sm">Password</label>
+        <label htmlFor="password" className="label">Password</label>
         <input id="password" name="password" type="password" required autoComplete="current-password" className="input" />
       </div>
       {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
